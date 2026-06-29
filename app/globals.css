@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   GOAT — dark, cinematic, high-contrast theme.
+   Two player accents (Messi cyan / Ronaldo magenta) are the only hues; the
+   rest is near-black + ink. Strong display face for big numbers, clean sans
+   for data.
+--------------------------------------------------------------------------- */
+
+:root {
+  --bg: #07080c;
+  --bg-elev: #0e1018;
+  --bg-card: #12141f;
+  --ink: #f2f4f8;
+  --ink-dim: #9aa3b2;
+  --ink-faint: #5b6473;
+  --line: #232734;
+
+  --messi: #4cc9f0; /* cool cyan */
+  --ronaldo: #f72585; /* warm magenta */
+
+  --background: var(--bg);
+  --foreground: var(--ink);
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-elev: var(--bg-elev);
+  --color-bg-card: var(--bg-card);
+  --color-ink: var(--ink);
+  --color-ink-dim: var(--ink-dim);
+  --color-ink-faint: var(--ink-faint);
+  --color-line: var(--line);
+  --color-messi: var(--messi);
+  --color-ronaldo: var(--ronaldo);
+
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+
+  --font-sans: var(--font-sans-stack);
+  --font-display: var(--font-display-stack);
+  --font-mono: var(--font-mono-stack);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans-stack), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Numeric figures: tabular so columns of stats align. */
+.tabular {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.font-display {
+  font-family: var(--font-display-stack), Georgia, serif;
+}
+
+/* Accessible focus ring used across interactive controls. */
+:where(a, button, input, [role="slider"], [tabindex]):focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Respect reduced-motion globally: kill scroll smoothing + long transitions. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Thin custom scrollbar on dark. */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line);
+  border-radius: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
